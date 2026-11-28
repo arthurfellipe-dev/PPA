@@ -1,144 +1,162 @@
 body{
-	font-size:16px;
-	background:#F5F1F5;
+	font-size: 16px;
+	background-color: #F5F1F5;
 	font-family: 'Cormorant Garamond', serif;
 	background-image: url('img-fundo.png');
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
+	background-attachment: fixed;
 	min-height: 100vh;
-    padding: 0;
+	margin: 0;
+	padding: 0;
+}
+
+.site{
+	width: 90%;
+	max-width: 1500px;
+	margin: 0 auto;
+	padding: 10px 0 30px;
 }
 
 #area-cabecalho{
-	border-radius:5px;
-	text-align:center;
-	background:#ff99a6;
-	padding:15px;
-	height: 100px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	background: #ff99a6;
+	padding: 15px;
+	border-radius: 5px;
 	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
-}
-
-#area-menu{
-	float: right;
-	margin-top: 20px;
-}
-#area-logo{
-	float: left;
-	padding:10px;
-}
-h1, h2, h3{
-	text-align:center;
-	color:#FFFFFF;
-	font-family: 'Playfair Display', Georgia, serif;
-	font-size:2.5em;
 }
 
 #area-logo h3{
-    margin:0;
-    font-size:3.1em;
-    color:#FFFFFF;
+	margin: 0;
+	font-size: 3.1em;
+	color: #FFFFFF;
 }
+
+h1, h2, h3{
+	text-align: center;
+	color: #ff9a42;
+	font-family: 'Playfair Display', Georgia, serif;
+	font-size: 2.5em;
+}
+
 a{
-	text-decoration:none;
-	font-size:1.2em;
+	text-decoration: none;
+	font-size: 1.2em;
 }
 a:link, a:visited{
-	color:white;
-	padding:12px;
+	color: white;
+	padding: 12px;
 }
 a:hover{
 	background: #E76A9B;
-	color:#FFFFFF;
+	color: #FFFFFF;
 }
 
 .banner{
-	margin-top: 5px;
-	width: 100%;
-	display: block;
+	margin-top: 10px;
 }
-
-.banner img {
-  border-radius:5px;
-  width: 100%;
-  height: auto;
+.banner img{
+	width: 100%;
+	height: auto;
+	display: block;
+	border-radius: 5px;
 }
 
 #principal{
-	width:100%;
-	
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+	margin-top: 15px;
 }
-.area-lateral{
-	color:#38313B;
-	width:250px;
-	background:#FFFFFF;
-	font-size:0.8em;
-	float:left;
-	margin-top:10px;
-	padding:8px;
-	text-align:justify;
+
+.area-central,
+.metade-direita,
+.card-motivo{
+	background: #FFFFFF;
+	padding: 15px;
+	border-radius: 5px;
 	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
-	border-radius:5px;
-}
-.titulo-destaque{
-	background-color:#F4C95D;
-	font-size:1.2em;
-	font-weight:bold;
-	text-align:center;
-	padding:1px;
+	color: #38313B;
+	text-align: justify;
+	line-height: 1.5;
 }
 
-.link-lateral a:link, .link-lateral a:visited{
-	color:#D94B45;
-	padding:0px;
+.secao-dividida{
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 20px;
 }
 
-.link-lateral a:hover{
-	text-decoration:underline;
-}
-
-.area-central{
-	margin-top:10px;
-	background:#FFFFFF;
-	width:auto;
-	text-align:justify;
-	margin-left: 5px;
-	margin-right: 5px;
-	padding:8px;
-	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
-	border-radius:5px;
-	line-height:1.5;
-}
-
-.conteudo-servico{
-	float:left;
-	width:575px;
-	background:#FFFFFF;
-	margin-top:10px;
-	padding:8px;
-	text-align:justify;
-	margin-right:8px;
-	border-radius:5px;
+.metade-esquerda{
+	position: relative;
+	min-height: 250px;
+	border-radius: 5px;
+	overflow: hidden;
 	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
 }
 
-.servico-principal{
-	background:#FFFFFF;
-	margin-top:10px;
-	padding:8px;
-	text-align:justify;
-	margin-right:8px;
-	border-radius:5px;
+.metade-esquerda img{
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.secao-motivos h2{
+	margin-top: 0;
+}
+
+.lista-motivos{
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 10px;
+}
+
+.card-motivo{
+	text-align: center;
+}
+.card-motivo h3{
+	font-size: 1.5em;
+	margin: 5px 0;
+}
+
+.conteudo-topo{
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	gap: 20px;
+}
+
+.coluna-imagens{
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+}
+
+.coluna-imagens img{
+	flex: 1;
+	min-height: 100px;
+	width: 100%;
+	object-fit: cover;
+	border-radius: 5px;
 	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
 }
 
-.limpar{
-	clear:both;
+.secao-timeline{
+	padding: 15px 25px 25px;
 }
 
-.titulo-central{
-	font-size:1.2em;
-	font-weight:bold;
-	text-align:center;
-	color:#593568;
+.secao-timeline h2{
+	margin-top: 0;
+}
+
+.secao-timeline img{
+	width: 100%;
+	height: auto;
+	display: block;
+	border-radius: 5px;
 }

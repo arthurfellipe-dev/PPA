@@ -1,6 +1,6 @@
-body{
+body {
 	font-size: 16px;
-	background-color: #F5F1F5;
+	background-color: #FCF9FA;
 	font-family: 'Cormorant Garamond', serif;
 	background-image: url('img-fundo.png');
 	background-size: cover;
@@ -10,62 +10,68 @@ body{
 	min-height: 100vh;
 	margin: 0;
 	padding: 0;
+	color: #4A3B42;
 }
 
-.site{
+.site {
 	width: 90%;
 	max-width: 1500px;
 	margin: 0 auto;
 	padding: 10px 0 30px;
 }
 
-#area-cabecalho{
+#area-cabecalho {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	background: #ff99a6;
+	background: #e6a8b8; 
 	padding: 15px;
-	border-radius: 5px;
-	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
+	border-radius: 8px;
+	box-shadow: 0px 4px 15px rgba(194, 106, 125, 0.2); 
 }
 
-#area-logo h3{
+#area-logo h3 {
 	margin: 0;
 	font-size: 3.1em;
 	color: #FFFFFF;
+	text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
 }
 
-h1, h2, h3{
+h1, h2, h3 {
 	text-align: center;
-	color: #ff9a42;
+	color: #c26a7d; 
 	font-family: 'Playfair Display', Georgia, serif;
 	font-size: 2.5em;
 }
 
-a{
+a {
 	text-decoration: none;
 	font-size: 1.2em;
+	font-weight: 500;
 }
-a:link, a:visited{
+a:link, a:visited {
 	color: white;
 	padding: 12px;
+	transition: background 0.3s;
 }
-a:hover{
-	background: #E76A9B;
+a:hover {
+	background: #d18598; 
 	color: #FFFFFF;
-}
-
-.banner{
-	margin-top: 10px;
-}
-.banner img{
-	width: 100%;
-	height: auto;
-	display: block;
 	border-radius: 5px;
 }
 
-#principal{
+.banner {
+	margin-top: 10px;
+}
+.banner img {
+	width: 100%;
+	height: auto;
+	display: block;
+	border-radius: 8px;
+	box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#principal {
 	display: flex;
 	flex-direction: column;
 	gap: 15px;
@@ -74,31 +80,32 @@ a:hover{
 
 .area-central,
 .metade-direita,
-.card-motivo{
+.card-motivo {
 	background: #FFFFFF;
-	padding: 15px;
-	border-radius: 5px;
-	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
-	color: #38313B;
+	padding: 20px;
+	border-radius: 8px;
+	box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.08);
+	border-top: 4px solid #e6a8b8; 
+	color: #4A3B42;
 	text-align: justify;
-	line-height: 1.5;
+	line-height: 1.6;
 }
 
-.secao-dividida{
+.secao-dividida {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: 20px;
 }
 
-.metade-esquerda{
+.metade-esquerda {
 	position: relative;
 	min-height: 250px;
-	border-radius: 5px;
+	border-radius: 8px;
 	overflow: hidden;
-	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
+	box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
 }
 
-.metade-esquerda img{
+.metade-esquerda img {
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -107,56 +114,114 @@ a:hover{
 	object-fit: cover;
 }
 
-.secao-motivos h2{
+.secao-motivos h2 {
 	margin-top: 0;
 }
 
-.lista-motivos{
+.lista-motivos {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
-	gap: 10px;
+	gap: 15px;
 }
 
-.card-motivo{
+.card-motivo {
 	text-align: center;
+	border-top: 4px solid #d3a4c2;
 }
-.card-motivo h3{
-	font-size: 1.5em;
-	margin: 5px 0;
+.card-motivo h3 {
+	font-size: 1.6em;
+	margin: 5px 0 15px 0;
+	color: #a46e97;
 }
 
-.conteudo-topo{
+.conteudo-topo {
 	display: grid;
 	grid-template-columns: 2fr 1fr;
 	gap: 20px;
 }
 
-.coluna-imagens{
+.coluna-imagens {
 	display: flex;
 	flex-direction: column;
 	gap: 15px;
 }
 
-.coluna-imagens img{
+.coluna-imagens img {
 	flex: 1;
 	min-height: 100px;
 	width: 100%;
 	object-fit: cover;
-	border-radius: 5px;
-	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
+	border-radius: 8px;
+	box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
 }
 
-.secao-timeline{
-	padding: 15px 25px 25px;
+.secao-timeline {
+	padding: 20px 25px 25px;
+	background: #FFFFFF;
+	border-radius: 8px;
+	box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.08);
 }
 
-.secao-timeline h2{
+.secao-timeline h2 {
 	margin-top: 0;
 }
 
-.secao-timeline img{
+.secao-timeline img {
 	width: 100%;
 	height: auto;
 	display: block;
-	border-radius: 5px;
+	border-radius: 8px;
+	margin-top: 15px;
+}
+
+@media (max-width: 768px) {
+	#area-cabecalho {
+		flex-direction: column;
+		text-align: center;
+		gap: 15px;
+		padding: 20px 10px;
+	}
+
+	#area-menu {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		gap: 8px;
+	}
+
+	#area-menu a {
+		display: block;
+		background: rgba(255, 255, 255, 0.2); 
+		border-radius: 5px;
+		padding: 12px;
+	}
+
+	.conteudo-topo,
+	.secao-dividida,
+	.lista-motivos {
+		grid-template-columns: 1fr;
+	}
+
+	#area-logo h3 {
+		font-size: 2.5em;
+	}
+
+	h1, h2, h3 {
+		font-size: 2em;
+	}
+
+	.area-central,
+	.metade-direita,
+	.card-motivo {
+		text-align: left;
+		padding: 15px;
+	}
+
+	.metade-esquerda {
+		min-height: 200px;
+	}
+
+	.site {
+		width: 95%;
+	}
 }

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>ACOLHER - Casas de Apoio</title>
+</head>
+<body>
+    <div class="site">
+        <!-- Cabeçalho Padrão -->
+        <div id="area-cabecalho">
+            <div id="area-logo">
+                <h3>ACOLHER</h3>
+            </div>
+            <div id="area-menu">
+                <a href="index.html">Início</a>
+                <a href="questoes.html">Questões Sociais</a>
+                <a href="casas.html">Casas de Apoio</a>
+                <a href="denuncias.html">Local de Denúncia</a>
+            </div>
+        </div>
+
+        <!-- Conteúdo Principal -->
+        <div id="principal">
+            <div class="area-central">
+                <h1>Nossas Casas de Apoio</h1>
+                <p>Encontre o suporte e o acolhimento que você precisa. Abaixo estão os locais parceiros do projeto Acolher, preparados para oferecer ajuda jurídica, psicológica e social.</p>
+            </div>
+
+            <!-- Container onde os cards das casas vão aparecer -->
+            <div class="secao-motivos" style="margin-top: 20px;">
+                <div id="lista-casas" class="lista-motivos">
+                    <!-- O JavaScript vai injetar os cards aqui -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script para puxar os dados do servidor -->
+    <script>
+        // Função para buscar as casas no backend
+        function carregarCasas() {
+            fetch("/casas")
+                .then(resposta => resposta.json())
+                .then(casas => {
+                    const container = document.getElementById("lista-casas");
+                    container.innerHTML = ""; // Limpa a tela antes de adicionar
+
+                    if (casas.length === 0) {
+                        container.innerHTML = "<p style='text-align:center; grid-column: 1/-1;'>Nenhuma casa de apoio cadastrada no momento.</p>";
+                        return;
+                    }
+
+                    // Para cada casa no banco, cria um card usando as classes do seu CSS
+                    casas.forEach(casa => {
+                        container.innerHTML += `
+                            <div class="card-motivo">
+                                <h3>${casa.nome}</h3>
+                                <p><strong>Serviço:</strong> ${casa.tipo_servico}</p>
+                                <p><strong>Telefone:</strong> ${casa.telefone}</p>
+                                <p><strong>Endereço:</strong> ${casa.endereco}, ${casa.cidade} - ${casa.uf}</p>
+                                <p><small>${casa.descricao}</small></p>
+                            </div>
+                        `;
+                    });
+                })
+                .catch(erro => {
+                    console.log("Erro ao carregar casas:", erro);
+                    document.getElementById("lista-casas").innerHTML = "<p style='grid-column: 1/-1; text-align: center; color: red;'>Erro ao carregar as casas de apoio. O servidor está rodando?</p>";
+                });
+        }
+
+        // Chama a função assim que a página carregar
+        window.onload = carregarCasas;
+    </script>
+</body>
+</html>

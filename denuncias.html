@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>ACOLHER - Local de Denúncia</title>
+    <style>
+        .form-denuncia {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .form-denuncia label {
+            font-weight: bold;
+            color: #E76A9B;
+        }
+        .form-denuncia input, 
+        .form-denuncia select, 
+        .form-denuncia textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1em;
+            box-sizing: border-box;
+        }
+        .form-denuncia textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .form-denuncia button {
+            background-color: #ff99a6;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.2em;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Playfair Display', serif;
+            transition: 0.3s;
+        }
+        .form-denuncia button:hover {
+            background-color: #E76A9B;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .checkbox-group input {
+            width: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="site">
+        <div id="area-cabecalho">
+            <div id="area-logo">
+                <h3>ACOLHER</h3>
+            </div>
+            <div id="area-menu">
+                <a href="index.html">Início</a>
+                <a href="questoes.html">Questões Sociais</a>
+                <a href="casas.html">Casas de Apoio</a>
+                <a href="denuncias.html">Local de Denúncia</a>
+            </div>
+        </div>
+
+        <div id="principal">
+            <div class="area-central">
+                <h1>Canal de Denúncia Seguro</h1>
+                <p>Sua voz é importante. Use este espaço para relatar situações de violência, discriminação ou qualquer violação de direitos. Se preferir, sua denúncia pode ser 100% anônima.</p>
+
+                <form class="form-denuncia" id="formulario-denuncia">
+                    
+                    <div>
+                        <label for="tipo">Tipo de Ocorrência:</label>
+                        <select id="tipo" required>
+                            <option value="">Selecione...</option>
+                            <option value="Discriminação">Discriminação</option>
+                            <option value="Violência Física">Violência Física</option>
+                            <option value="Violência Psicológica">Violência Psicológica</option>
+                            <option value="Assédio">Assédio</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="descricao">Descreva o que aconteceu:</label>
+                        <textarea id="descricao" required placeholder="Por favor, forneça o máximo de detalhes possível..."></textarea>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px;">
+                        <div>
+                            <label for="cidade">Cidade:</label>
+                            <input type="text" id="cidade" required>
+                        </div>
+                        <div>
+                            <label for="uf">UF (Estado):</label>
+                            <input type="text" id="uf" maxlength="2" required placeholder="Ex: SP">
+                        </div>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="anonima" checked>
+                        <label for="anonima" style="font-weight: normal;">Desejo fazer esta denúncia de forma anônima</label>
+                    </div>
+
+                    <div id="campo-contato">
+                        <label for="contato">E-mail ou Telefone para contato (Opcional):</label>
+                        <input type="text" id="contato" placeholder="Como podemos falar com você?">
+                    </div>
+
+                    <button type="submit">Enviar Denúncia com Segurança</button>
+                </form>
+
+                <div id="mensagem-retorno" style="margin-top: 20px; font-weight: bold; text-align: center;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById("formulario-denuncia");
+        const mensagem = document.getElementById("mensagem-retorno");
+        
+        document.getElementById("anonima").addEventListener("change", function() {
+            const campoContato = document.getElementById("campo-contato");
+            if (this.checked) {
+                campoContato.style.display = "none";
+                document.getElementById("contato").value = ""; 
+            } else {
+                campoContato.style.display = "block";
+            }
+        });
+
+        form.addEventListener("submit", function(evento) {
+            evento.preventDefault();
+
+            const denuncia = {
+                tipo_ocorrencia: document.getElementById("tipo").value,
+                descricao: document.getElementById("descricao").value,
+                cidade: document.getElementById("cidade").value,
+                uf: document.getElementById("uf").value.toUpperCase(),
+                anonima: document.getElementById("anonima").checked,
+                contato: document.getElementById("contato").value
+            };
+
+            mensagem.innerHTML = "Enviando...";
+            mensagem.style.color = "blue";
+
+            fetch("/denuncias", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(denuncia)
+            })
+            .then(resposta => {
+                if (resposta.ok) {
+                    mensagem.innerHTML = "Denúncia enviada com sucesso! Guarde seu protocolo.";
+                    mensagem.style.color = "green";
+                    form.reset();
+                } else {
+                    throw new Error("Erro no servidor");
+                }
+            })
+            .catch(erro => {
+                console.log(erro);
+                mensagem.innerHTML = " Ocorreu um erro ao enviar a denúncia. Verifique sua conexão.";
+                mensagem.style.color = "red";
+            });
+        });
+    </script>
+</body>
+</html>
